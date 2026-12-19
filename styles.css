@@ -1,0 +1,7 @@
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: linear-gradient(135deg, #f8f5f0 0%, #eef2ec 50%, #e7ecea 100%);
+  color: #2f3437;
+  font-family: 'Inter', system-ui, sans-serif;
+}
