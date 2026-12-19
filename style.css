@@ -20,17 +20,33 @@ body {
   box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
   padding: 36px 44px;
   text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .greeting {
-  margin: 0;
+  margin: 0 auto;
+  width: 100%;
+  text-align: center;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   font-size: clamp(2rem, 5vw, 3rem);
   font-weight: 600;
   letter-spacing: -0.02em;
+  color: #f5f7fa;
+  text-shadow:
+    0 0 8px rgba(124, 140, 255, 0.75),
+    0 0 22px rgba(124, 140, 255, 0.45),
+    0 0 40px rgba(99, 102, 241, 0.25);
 }
 
 .subtitle {
-  margin: 10px 0 0;
+  margin: 10px auto 0;
+  width: 100%;
+  text-align: center;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   color: #9aa3b2;
   font-size: 1rem;
+  text-shadow: 0 0 12px rgba(154, 163, 178, 0.25);
 }
