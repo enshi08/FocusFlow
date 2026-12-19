@@ -5,3 +5,32 @@ body {
   padding: 0;
   font-family: system-ui, -apple-system, sans-serif;
 }
+.app {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.card {
+  background: rgba(20, 23, 28, 0.78);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 20px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.4);
+  padding: 36px 44px;
+  text-align: center;
+}
+
+.greeting {
+  margin: 0;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 10px 0 0;
+  color: #9aa3b2;
+  font-size: 1rem;
+}
