@@ -122,45 +122,48 @@ function getDefaultTasks() {
     { id: "3", text: "Check tide table", status: "complete" },
   ];
 }
+
 (() => {
   const timerBox = document.getElementById("timer-box");
+  const hoursInput = document.getElementById("timer-hours");
   const minutesInput = document.getElementById("timer-minutes");
-  const secondsInput = document.getElementById("timer-seconds");
   const displayEl = document.getElementById("timer-display");
   const startBtn = document.getElementById("timer-start");
   const pauseBtn = document.getElementById("timer-pause");
   const stopBtn = document.getElementById("timer-stop");
+  const beepAudio = document.getElementById("timer-beep");
 
-  if (!timerBox || !minutesInput || !secondsInput || !displayEl || !startBtn || !pauseBtn || !stopBtn) {
+  if (!timerBox || !hoursInput || !minutesInput || !displayEl || !startBtn || !pauseBtn || !stopBtn) {
     return;
   }
 
+  // Tracks remaining duration in minutes (hours:minutes mode).
   let intervalId = null;
-  let remainingSeconds = readInputsAsSeconds();
+  let remainingMinutes = readInputsAsMinutes();
 
-  function readInputsAsSeconds() {
-    const mins = Math.max(0, Math.min(999, parseInt(minutesInput.value, 10) || 0));
-    const secs = Math.max(0, Math.min(59, parseInt(secondsInput.value, 10) || 0));
+  function readInputsAsMinutes() {
+    const hrs = Math.max(0, Math.min(99, parseInt(hoursInput.value, 10) || 0));
+    const mins = Math.max(0, Math.min(59, parseInt(minutesInput.value, 10) || 0));
+    hoursInput.value = hrs;
     minutesInput.value = mins;
-    secondsInput.value = secs;
-    return mins * 60 + secs;
+    return hrs * 60 + mins;
   }
 
-  function formatTime(totalSec) {
-    const mins = Math.floor(totalSec / 60);
-    const secs = totalSec % 60;
-    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  function formatHoursMinutes(totalMins) {
+    const hrs = Math.floor(totalMins / 60);
+    const mins = totalMins % 60;
+    return `${String(hrs).padStart(2, "0")}:${String(mins).padStart(2, "0")}`;
   }
 
   function updateDisplay() {
-    displayEl.textContent = formatTime(remainingSeconds);
+    displayEl.textContent = formatHoursMinutes(remainingMinutes);
   }
 
   function setRunningState(isRunning) {
     startBtn.disabled = isRunning;
     pauseBtn.disabled = !isRunning;
+    hoursInput.disabled = isRunning;
     minutesInput.disabled = isRunning;
-    secondsInput.disabled = isRunning;
   }
 
   function clearTicker() {
@@ -170,39 +173,50 @@ function getDefaultTasks() {
     }
   }
 
+  // Audio hook: plug your beep audio playback here when you add the sound file.
+  function playTimerBeep() {
+    if (!beepAudio || !beepAudio.getAttribute("src")) return;
+    beepAudio.currentTime = 0;
+    beepAudio.play().catch(() => {
+      // Ignore autoplay blocks until user interacts
+    });
+  }
+
   function syncFromInputs() {
     if (intervalId !== null) return;
     timerBox.classList.remove("is-finished");
-    remainingSeconds = readInputsAsSeconds();
+    remainingMinutes = readInputsAsMinutes();
     updateDisplay();
   }
 
+  hoursInput.addEventListener("change", syncFromInputs);
   minutesInput.addEventListener("change", syncFromInputs);
-  secondsInput.addEventListener("change", syncFromInputs);
 
   startBtn.addEventListener("click", () => {
     if (intervalId !== null) return;
 
-    if (remainingSeconds <= 0) {
-      remainingSeconds = readInputsAsSeconds();
+    if (remainingMinutes <= 0) {
+      remainingMinutes = readInputsAsMinutes();
     }
-    if (remainingSeconds <= 0) return;
+    if (remainingMinutes <= 0) return;
 
     timerBox.classList.remove("is-finished");
     updateDisplay();
     setRunningState(true);
 
+    // Ticks once per minute; swap to 1000ms + second tracking if you want live second ticks.
     intervalId = setInterval(() => {
-      remainingSeconds -= 1;
+      remainingMinutes -= 1;
       updateDisplay();
 
-      if (remainingSeconds <= 0) {
-        remainingSeconds = 0;
+      if (remainingMinutes <= 0) {
+        remainingMinutes = 0;
         clearTicker();
         setRunningState(false);
         timerBox.classList.add("is-finished");
+        playTimerBeep();
       }
-    }, 1000);
+    }, 60 * 1000);
   });
 
   pauseBtn.addEventListener("click", () => {
@@ -213,7 +227,7 @@ function getDefaultTasks() {
   stopBtn.addEventListener("click", () => {
     clearTicker();
     timerBox.classList.remove("is-finished");
-    remainingSeconds = readInputsAsSeconds();
+    remainingMinutes = readInputsAsMinutes();
     updateDisplay();
     setRunningState(false);
   });
