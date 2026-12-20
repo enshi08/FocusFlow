@@ -1,1 +1,7 @@
-
+body {
+  background-color: #0B1215; /* Deep obsidian black */
+  color: #F5F5F7;            /* Soft off-white text for readability */
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+}
