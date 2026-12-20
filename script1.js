@@ -122,3 +122,101 @@ function getDefaultTasks() {
     { id: "3", text: "Check tide table", status: "complete" },
   ];
 }
+(() => {
+  const timerBox = document.getElementById("timer-box");
+  const minutesInput = document.getElementById("timer-minutes");
+  const secondsInput = document.getElementById("timer-seconds");
+  const displayEl = document.getElementById("timer-display");
+  const startBtn = document.getElementById("timer-start");
+  const pauseBtn = document.getElementById("timer-pause");
+  const stopBtn = document.getElementById("timer-stop");
+
+  if (!timerBox || !minutesInput || !secondsInput || !displayEl || !startBtn || !pauseBtn || !stopBtn) {
+    return;
+  }
+
+  let intervalId = null;
+  let remainingSeconds = readInputsAsSeconds();
+
+  function readInputsAsSeconds() {
+    const mins = Math.max(0, Math.min(999, parseInt(minutesInput.value, 10) || 0));
+    const secs = Math.max(0, Math.min(59, parseInt(secondsInput.value, 10) || 0));
+    minutesInput.value = mins;
+    secondsInput.value = secs;
+    return mins * 60 + secs;
+  }
+
+  function formatTime(totalSec) {
+    const mins = Math.floor(totalSec / 60);
+    const secs = totalSec % 60;
+    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+  }
+
+  function updateDisplay() {
+    displayEl.textContent = formatTime(remainingSeconds);
+  }
+
+  function setRunningState(isRunning) {
+    startBtn.disabled = isRunning;
+    pauseBtn.disabled = !isRunning;
+    minutesInput.disabled = isRunning;
+    secondsInput.disabled = isRunning;
+  }
+
+  function clearTicker() {
+    if (intervalId !== null) {
+      clearInterval(intervalId);
+      intervalId = null;
+    }
+  }
+
+  function syncFromInputs() {
+    if (intervalId !== null) return;
+    timerBox.classList.remove("is-finished");
+    remainingSeconds = readInputsAsSeconds();
+    updateDisplay();
+  }
+
+  minutesInput.addEventListener("change", syncFromInputs);
+  secondsInput.addEventListener("change", syncFromInputs);
+
+  startBtn.addEventListener("click", () => {
+    if (intervalId !== null) return;
+
+    if (remainingSeconds <= 0) {
+      remainingSeconds = readInputsAsSeconds();
+    }
+    if (remainingSeconds <= 0) return;
+
+    timerBox.classList.remove("is-finished");
+    updateDisplay();
+    setRunningState(true);
+
+    intervalId = setInterval(() => {
+      remainingSeconds -= 1;
+      updateDisplay();
+
+      if (remainingSeconds <= 0) {
+        remainingSeconds = 0;
+        clearTicker();
+        setRunningState(false);
+        timerBox.classList.add("is-finished");
+      }
+    }, 1000);
+  });
+
+  pauseBtn.addEventListener("click", () => {
+    clearTicker();
+    setRunningState(false);
+  });
+
+  stopBtn.addEventListener("click", () => {
+    clearTicker();
+    timerBox.classList.remove("is-finished");
+    remainingSeconds = readInputsAsSeconds();
+    updateDisplay();
+    setRunningState(false);
+  });
+
+  updateDisplay();
+})();
