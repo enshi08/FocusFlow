@@ -323,3 +323,21 @@ body {
   color: #064E3B;
   border-color: #A7F3D0;
 }
+/* Slightly tighter width/sizing so HH:MM:SS fits cleanly on one row */
+.timer-box {
+  max-width: 460px;
+}
+
+.timer-box__inputs {
+  flex-wrap: nowrap;
+  gap: 6px;
+}
+
+.timer-input {
+  width: 60px;
+}
+
+.timer-display {
+  font-size: 2rem;
+  letter-spacing: 0.06em;
+}
