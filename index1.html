@@ -3,11 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Document</title>
+  <title>Pacific Queen — Task Box</title>
   <link rel="stylesheet" href="style1.css" />
 </head>
 <body>
-  
+  <main class="pacific-queen-app">
+    <section class="task-box" aria-label="Task Manager">
+      <header class="task-box__header">
+        <h1 class="task-box__title">Pacific Queen</h1>
+        <p class="task-box__subtitle">Add, track, or remove tasks</p>
+      </header>
+
+      <form class="task-form" id="task-form">
+        <label class="sr-only" for="task-input">New task</label>
+        <input
+          id="task-input"
+          class="task-input"
+          type="text"
+          placeholder="Add a new task..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn btn--add">Add Task</button>
+      </form>
+
+      <ul class="task-list" id="task-list"></ul>
+    </section>
+  </main>
 
   <script src="script.js" defer></script>
 </body>
