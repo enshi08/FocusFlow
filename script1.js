@@ -182,10 +182,13 @@ function getDefaultTasks() {
     });
   }
 function stopTimerBeep() {
-    if (!beepAudio) return;
-    beepAudio.pause();
+  if (!beepAudio) return;
+  beepAudio.loop = false;
+  beepAudio.pause();
+  if (beepAudio.readyState > 0) {
     beepAudio.currentTime = 0;
   }
+}
   function syncFromInputs() {
     if (intervalId !== null) return;
     timerBox.classList.remove("is-finished");
