@@ -181,7 +181,11 @@ function getDefaultTasks() {
       // Ignore autoplay blocks until user interacts
     });
   }
-
+function stopTimerBeep() {
+    if (!beepAudio) return;
+    beepAudio.pause();
+    beepAudio.currentTime = 0;
+  }
   function syncFromInputs() {
     if (intervalId !== null) return;
     timerBox.classList.remove("is-finished");
@@ -226,6 +230,7 @@ function getDefaultTasks() {
 
   stopBtn.addEventListener("click", () => {
     clearTicker();
+    stopTimerBeep();
     timerBox.classList.remove("is-finished");
     remainingMinutes = readInputsAsMinutes();
     updateDisplay();
